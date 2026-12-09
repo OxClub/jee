@@ -9,6 +9,8 @@ jobs:
   build:
     runs-on: ubuntu-latest
     env:
+      VERSION_CODE: 9        # Play Store build number. Must go up (2, 3, ...) for every new upload.
+      VERSION_NAME: "1.0.9"  # Version shown to users.
       KS_PASS: ${{ secrets.KEYSTORE_PASSWORD }}
       KS_ALIAS: ${{ secrets.KEY_ALIAS }}
       KS_KEYPASS: ${{ secrets.KEY_PASSWORD }}
@@ -62,8 +64,10 @@ jobs:
         run: |
           echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/jee.jks"
           echo "KS_PATH=$RUNNER_TEMP/jee.jks" >> "$GITHUB_ENV"
-          sed -i "s/versionCode 1/versionCode ${{ github.run_number }}/" android/app/build.gradle
-          sed -i "s/versionName \"1.0\"/versionName \"1.0.${{ github.run_number }}\"/" android/app/build.gradle
+          sed -i -E "s/versionCode [0-9]+/versionCode $VERSION_CODE/" android/app/build.gradle
+          sed -i -E "s/versionName \"[^\"]*\"/versionName \"$VERSION_NAME\"/" android/app/build.gradle
+          grep -E "versionCode|versionName" android/app/build.gradle
+          grep -q "versionCode $VERSION_CODE" android/app/build.gradle
           cat >> android/app/build.gradle <<'EOF'
 
           android {

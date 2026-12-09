@@ -8,12 +8,15 @@ timed tests, instant solutions, study music, dark/light mode, and 30 solution PD
    The workflow file must be at `.github/workflows/android.yml`. If the web uploader skips the hidden
    `.github` folder, use "Add file > Create new file", type `.github/workflows/android.yml`, and paste its contents.
 2. Open the repo's **Actions** tab, choose **Build Android APK**, and click **Run workflow** (it also runs on every push to `main`).
-3. When it finishes, open the run and download the artifact **jee-prep-studio-apk**. Unzip it and install `app-debug.apk` on your phone.
+3. When it finishes, open the run and download **test-apk** (install `app-release.apk` on your phone) or **play-store-aab** (for Play Console).
+
+## Version (Play Store)
+- Current release: **versionName 1.0.9, versionCode 9**. Both are set at the top of `.github/workflows/android.yml`
+  (`VERSION_CODE`, `VERSION_NAME`) and are written into the Android project on every build.
+- For every new Play upload, raise `VERSION_CODE` by 1 (2, 3, ...). Play rejects a repeated code.
+- The workflow produces a signed release AAB (`play-store-aab`) and a test APK (`test-apk`). Upload the AAB to Play Console.
 
 ## Before publishing on Google Play
-- The workflow builds a *debug* APK for testing. Play Store needs a signed release bundle (AAB).
-  Run `npm install && npm run prepare:web && npx cap add android && npx cap sync android && npx cap open android`
-  on a computer with Android Studio, then use **Build > Generate Signed Bundle / APK**.
 - The app icon comes from `assets/icon-foreground.png` and `assets/icon-background.png` (blue background, white JEE MAINS text). Replace those two files to change it.
 - A privacy policy page is included as `privacy.html`. Put your email in it, turn on GitHub Pages (Settings > Pages > Deploy from a branch > main > / (root)), and paste the page URL into Play Console. Then fill in the Data safety form (no data collected, none shared).
 - Keep the "not affiliated with NTA or any IIT" note.

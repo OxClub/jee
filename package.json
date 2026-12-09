@@ -1,6 +1,6 @@
 {
   "name": "jee-prep-studio",
-  "version": "1.0.0",
+  "version": "1.0.9",
   "private": true,
   "scripts": {
     "prepare:web": "node tools/copy-pdfjs.js"
